@@ -1,20 +1,12 @@
 # AI Classroom Assistant
 
-**Leadership challenge:** Translate an ambitious AI classroom concept into a buildable first release with clear professor/student workflows and manageable dependencies.
+**Leadership challenge:** Scope an AI-assisted classroom platform at Anvillent so professors could organize classes and materials and students could ask course-specific questions and practice concepts. Media, LMS integrations and interactive assessments were deferred beyond V1.
 
-**My contribution:** Product definition, MVP requirements, architecture, sprint planning, and coordination of four engineers. The engineering team implemented the application; this repository documents my architecture and delivery role rather than presenting their source as my own.
+**My contribution (first-hand account):** I led product definition, MVP requirements, system architecture, sprint planning, professor/student workflow design, integration priorities, QA and delivery oversight, coordinating four distributed engineers in India. These responsibilities are not independently attested by the PRD or timeline. The team wrote the application; I did not write its implementation code.
+
+**Reported outcome:** The team completed a functional MVP, which I confirmed first-hand. This repository is a reconstructed architecture and engineering leadership case study, not the original application source. Original implementation, test reports and deployment evidence are unavailable for independent verification; production deployment, adoption, performance and operating metrics have not been established.
 
 **What to inspect first:** [MVP at a glance](#mvp-at-a-glance) and [architecture overview](#architecture-overview) show the decisions and system boundaries.
-
-*System architecture & engineering leadership case study*
-
-> **Portfolio case study — not the original application source code.** I led product definition, system architecture, MVP scoping, engineering coordination, and delivery oversight for an AI-assisted classroom platform at Anvillent. Four engineers on the distributed development team implemented the application. I have confirmed that the team completed a functional MVP; the original implementation, test reports, and deployment evidence are not available for independent verification.
-
-**The challenge:** Give professors a structured way to create classes and share materials while allowing enrolled students to ask course-specific questions and practice concepts with AI. The initial product vision included additional media, LMS, and assessment features that needed to be kept out of the first release.
-
-**My contribution (first-hand account):** Translated that vision into a scoped V1 specification, mapped professor/student workflows, prioritized dependent features, coordinated four engineers in India, led sprint planning and integration priorities, and oversaw QA and delivery. These personal responsibilities are reported from my experience, **not independently attested by the PRD or timeline**. **I did not write the application's implementation code.**
-
-**Reported outcome:** An integrated, functional MVP completed by the engineering team, based on my first-hand confirmation. Production deployment, adoption, performance, and operating metrics have not been established.
 
 ## MVP at a glance
 
