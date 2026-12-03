@@ -30,3 +30,5 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python3 tools/test_check_docs.py
       - name: Test safe source and Git release contract
         run: PYTHONDONTWRITEBYTECODE=1 python3 tools/test_release_contract.py
+      - name: Test offline architecture explorer generator
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tools/test_explorer.py

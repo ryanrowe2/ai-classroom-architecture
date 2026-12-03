@@ -14,7 +14,7 @@
 | Mutable CI action tag | Reject in reviewed workflow; pin complete upstream action SHAs | Immutable action commit review and CI workflow inspection |
 | Changed in-ZIP manifest | Externally pinned manifest SHA mismatch | Negative manifest mutation |
 | Clean Git checkout with platform line endings | Verify actual physical LF bytes and sanitized Git objects; do not trust index flags, status or Git settings | Git checkout test with `core.autocrlf=true`, `.gitattributes`, physical SHA-256 |
-| Broken Git object database or invalid HEAD | Native Git validation fails | Corrupted `.git/objects` negative test |
+| Broken Git object database or invalid HEAD | Native Git validation fails | Missing `.git/HEAD` negative test (CI-01 deterministic fixture) |
 | Dirty, staged or untracked files | Independent physical inventory or SHA-256 fails | Modified, staged, ignored and untracked-file tests |
 | Replaced/unapproved Git commit | Committed blob hashes or independently pinned tree OID differ | Git blob/tree comparison tests |
 | Dependency cycles, mismatched acceptance tables | Documentation QA rejects | Existing source/specification checks and mutation tests |
