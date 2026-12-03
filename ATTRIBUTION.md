@@ -7,3 +7,5 @@
 **Present-day portfolio reconstruction** — newly authored prose, analytical matrices, validation criteria, conceptual diagrams, and risk analysis produced from the original PRD and timeline, with AI assistance and review for factual attribution. They are not represented as original contemporaneous engineering records.
 
 The source PRD and timeline originate in an Anvillent professional context and are **not redistributed** with this repository. Employer intellectual-property and disclosure permission is treated as granted under the project owner’s instruction on 2026-11-12; no underlying authorization documents are included here. The case study does not imply employer endorsement or independently verified implementation results.
+
+**Portfolio presentation revision** — the offline architecture explorer, revised recruiter-facing narrative and compact diagram are newly authored, AI-assisted portfolio artifacts, generated from the reviewed specifications. They are not original Anvillent implementation code, historical screenshots or proof of historical acceptance testing. Original rights and implementation-team attribution are unchanged.

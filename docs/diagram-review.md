@@ -18,7 +18,7 @@
 | Two compact SVGs at desktop width | **Completed, 2026-11-11** | `professor-overview.svg` and `student-overview.svg` separately rendered to 900-pixel PNGs and visually inspected for text fit, contrast and connectors; documentation QA reviewer role, not employer sign-off |
 | Two compact SVGs at narrow mobile width | **Completed, 2026-11-11** | Both rendered to 390-pixel PNGs and visually inspected for readable labels and parallel/optional branch meaning; review previews supplied separately from public-source archive |
 | Five detailed original V6 SVGs | **Carried forward from V6 review** | Previously rendered and examined at 1,200 pixels; the detailed versions remain for zoomable inspection, not inline-mobile display |
-| Actual GitHub web and mobile rendering | **Pending publication review** | No public repository exists; inspect on GitHub after a separate repository-publication instruction, before external promotion |
+| Actual GitHub web and mobile rendering | **Pending publication review** | Historical pre-publication note superseded: public repository exists. Inspect the revised candidate on GitHub only after separately authorized publication, before external promotion |
 | Employer source / intellectual-property clearance | **Assumed granted by owner, 2026-11-12** | No employer approval letter is included; does not imply endorsement |
 
 The compact professor figure shows **independent optional** content/code actions. The compact student figure shows **alternative** Q&A/concept branches. Both link to the full detailed SVGs in `docs/workflows.md`. Retaining a compact summary and separately zoomable detail avoids forcing 10-point text into a 390-pixel-wide viewport.
@@ -47,3 +47,7 @@ The compact professor figure shows **independent optional** content/code actions
 ## V18 final local diagram review
 
 All eight conceptual SVGs are unchanged in meaning from the previously rendered V16 release. During V18 local QA they were parsed, their expected directed edges were checked, and their compact overviews were rendered at narrow and desktop widths. No original-app screenshots or historically deployed topology is claimed. Final GitHub-specific rendering can only be checked after separately authorized publication; it is a post-publication validation step, not evidence of an unresolved source defect.
+
+## Presentation revision
+
+The compact system overview uses a high-contrast visual hierarchy while preserving the four reviewed directional edges. The other seven diagrams and the complete edge manifest remain unchanged. The detailed views are zoomable technical references, not mobile thumbnails. Fresh local render evidence is collected separately for review.

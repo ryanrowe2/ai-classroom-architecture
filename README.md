@@ -1,61 +1,83 @@
 # AI Classroom Assistant
 
-**Leadership challenge:** Translate an ambitious AI classroom concept into a buildable first release with clear professor/student workflows and manageable dependencies.
+**System architecture · AI integration · Engineering leadership**
 
-**My contribution:** Product definition, MVP requirements, architecture, sprint planning, and coordination of four engineers. The engineering team implemented the application; this repository documents my architecture and delivery role rather than presenting their source as my own.
+At Anvillent, I directed product definition, architecture and delivery of an AI-assisted classroom platform. The four-engineer implementation team completed a functional MVP, as I confirmed first-hand. This case study reconstructs its architecture from requirements and planning evidence; it is not the original application source.
 
-**What to inspect first:** [MVP at a glance](#mvp-at-a-glance) and [architecture overview](#architecture-overview) show the decisions and system boundaries.
+![Conceptual system architecture connecting professor and student experiences through a classroom platform to course materials and two AI learning modes](diagrams/system-overview.svg)
 
-*System architecture & engineering leadership case study*
+**Four implementing engineers · Two tutoring modes · 18 traceable requirements**
 
-> **Portfolio case study — not the original application source code.** I led product definition, system architecture, MVP scoping, engineering coordination, and delivery oversight for an AI-assisted classroom platform at Anvillent. Four engineers on the distributed development team implemented the application. I have confirmed that the team completed a functional MVP; the original implementation, test reports, and deployment evidence are not available for independent verification.
-
-**The challenge:** Give professors a structured way to create classes and share materials while allowing enrolled students to ask course-specific questions and practice concepts with AI. The initial product vision included additional media, LMS, and assessment features that needed to be kept out of the first release.
-
-**My contribution (first-hand account):** Translated that vision into a scoped V1 specification, mapped professor/student workflows, prioritized dependent features, coordinated four engineers in India, led sprint planning and integration priorities, and oversaw QA and delivery. These personal responsibilities are reported from my experience, **not independently attested by the PRD or timeline**. **I did not write the application's implementation code.**
-
-**Reported outcome:** An integrated, functional MVP completed by the engineering team, based on my first-hand confirmation. Production deployment, adoption, performance, and operating metrics have not been established.
-
-## MVP at a glance
-
-| Experience | V1 requirements |
-| --- | --- |
-| Professor | Sign in; create/select a class; manage outlines, topics, files and class codes independently; optionally start without files |
-| Student | Sign in; find/join a class using its code; access the class context; select Q&A or concept learning |
-| Course Q&A | Use relevant subject material as context for answers to student questions |
-| Concept learning | Explain concepts, provide the original diagram’s three-problem practice set, evaluate responses, and guide retry/progression |
-| Later releases | Generated lectures, direct Canvas/LMS integrations, on-platform assessments, adaptive recommendations, and voice interactions |
-
-The source PRD includes *storing exam/quiz information and resources* in V1 without prescribing an exclusive file format; **interactive on-platform quizzes** are future scope. This distinction affects both requirements and test design.
+This retrospective portfolio case study uses original requirements and planning evidence, not historical application source, deployment evidence or executed historical QA reports. [Evidence and ownership](#evidence-standard) explains the boundaries.
 
 ## Architecture overview
 
-![Compact conceptual system overview showing professors, students, the classroom platform, course materials, and AI tutoring](diagrams/system-overview.svg)
+The reported stack was React, Python/Flask, GPT-4, AWS S3 and AWS EC2. The conceptual architecture separates identity/role checks, enrollment, course resources and tutoring orchestration. Database vendor, endpoints, model prompts, retrieval mechanism and deployment topology are unknown.
 
-[Open the detailed system architecture and full service/data-flow diagram](diagrams/system-context.svg) for zoomable technical review. The compact figure summarizes the principal relationships on smaller screens.
+[Detailed system context and directional data flows](diagrams/system-context.svg) · [Architectural responsibilities and trust boundaries](docs/system-architecture.md)
 
-The documented historical technology stack was **React, Python/Flask, GPT-4, AWS S3 and AWS EC2** (reported by the project lead). The diagram is a **reconstructed logical architecture**, not a diagram of verified deployed infrastructure. The source documents do not establish a database product, API route contracts, model prompting, retrieval library, or deployment topology.
+## Engineering contribution
 
-## How to review this case study
+I scoped the first release around a complete professor-to-student learning loop, mapped workflows, prioritized dependencies, led sprint planning, and coordinated integration, QA and delivery across four engineers in India. These responsibilities are my first-hand account, not independently attested by the PRD or timeline. The engineers wrote the application code; I did not. See [engineering delivery](docs/delivery.md) and [attribution](ATTRIBUTION.md).
 
-1. [Requirements and MVP boundaries](docs/requirements.md) — original functional scope, future scope, ambiguities and acceptance rules.
-2. [System architecture](docs/system-architecture.md) — responsibility boundaries, data movement, trust boundaries and failure handling.
-3. [Professor/student workflows](docs/workflows.md) — reconstructed workflows grounded in the original flowcharts.
-4. [AI learning design](docs/ai-learning.md) — behavior of the two tutoring modes, with unresolved implementation choices marked.
-5. [Traceability matrix](docs/traceability.md) — 18 traceable requirements (including explicit classroom creation), source locators and dependencies, generated from structured specifications.
-6. [Engineering delivery](docs/delivery.md) — original six-week workstream plan and engineering coordination analysis.
-7. [Architecture decisions](docs/architecture-decisions.md) — alternatives, tradeoffs and technical assumptions.
-8. [Assertion-level coverage](docs/acceptance-coverage.md) — independent, positive/negative/failure oracles mapped to requirements.
-9. [Validation and risks](docs/validation-and-risk.md) — test design, access control and AI reliability gaps.
-10. [Evidence and limitations](docs/provenance.md) — what is documented, reported, reconstructed and not verified.
-11. [Material claim/evidence register](docs/evidence-register.md) — approved source categories, wording limits and prohibited unsupported assertions.
+## MVP at a glance
 
-**Proposed validation inventory:** 18 source-backed requirements and 18 synthetic acceptance scenarios, including S18 for reopened existing classes; these are not executed historical tests.
+| Experience | Source-backed V1 requirements |
+| --- | --- |
+| Professor | Authenticate; create or reopen a class; independently manage outlines, topics, resources and join codes; optionally create an empty class |
+| Student | Authenticate; validate code, join class and select tutoring mode |
+| Course Q&A | Obtain relevant subject context and answer class-specific questions |
+| Concept learning | Explain concepts, offer three practice problems, evaluate responses and guide retry or progression |
+| Deferred | Generated lectures, direct LMS integration, interactive assessments, adaptive recommendations and voice |
 
-**Additional artifacts:** [rights and reuse](RIGHTS.md) · [deterministic build script](tools/build_release.py) · [hosted validation workflow](.github/workflows/validate.yml) · [five detailed technical diagrams and three compact overviews](diagrams/) · [synthetic acceptance scenarios](examples/synthetic-acceptance-scenarios.md) · [structured requirements](data/requirements.json) · [structured acceptance cases](data/acceptance-cases.json) · [specification renderer](tools/render_specs.py) · [documentation QA checker](tools/check_docs.py) · [checker mutation tests](tools/test_check_docs.py) · [prospective risk test designs](docs/risk-acceptance-tests.md) · [attribution](ATTRIBUTION.md).
+Storing exam/quiz information or resources is V1 scope; interactive assessments were deferred. Downloading existing resources is explicit; on-demand assignment generation is ambiguous in the planning evidence. [Full requirements and release boundaries](docs/requirements.md).
 
-**Verification:** The exact V18 ZIP has one independently published SHA-256; confirm it **before executing its scripts**. Then run `python3 tools/check_docs.py --strict-release` and the included tests. Git checkouts use direct working-file SHA-256 and isolated, read-only Git object verification—not Git status or a custom ZIP parser. See [release verification](docs/release-verification.md), the [coverage matrix](docs/release-coverage-matrix.md), and the [review protocol](docs/review-protocol.md). This case study is publicly published and branch-protected; [hosted documentation CI](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/43324730803) passed on certified baseline `106217234a84f0c4e4a9a2bcc25f08cbdce6c02e`.
+## Classroom and AI workflows
 
+![Professor workflow: sign in, create or open a class, independently manage content and enrollment code](diagrams/professor-overview.svg)
+
+![Student workflow: authenticate, enroll and choose course Q&A or concept learning](diagrams/student-overview.svg)
+
+[Detailed professor workflow](diagrams/professor-workflow.svg) · [Detailed student workflow](diagrams/student-workflow.svg) · [AI interaction and feedback](diagrams/ai-interaction.svg) · [Workflow analysis](docs/workflows.md) · [AI learning design](docs/ai-learning.md)
+
+## Architecture decisions
+
+The case study analyzes seven decisions, including MVP scope, role separation, enrollment codes, authorized course context, separate tutoring modes, assessment deferral and integrated QA. The tradeoffs and proposed controls are retrospective, not independently verified historical ADRs. [Decision analysis](docs/architecture-decisions.md) · [Validation and risk](docs/validation-and-risk.md).
+
+## Engineering delivery
+
+![Six-week planned engineering roadmap from requirements through authentication, enrollment, resources, Q&A and integrated concept learning](diagrams/delivery-roadmap.svg)
+
+The original six-week plan organized dependencies and scheduled integration, QA and deployment preparation. My first-hand account confirms the team's functional MVP; actual effort, milestone dates and production operation are not established. [Delivery analysis](docs/delivery.md).
+
+## Requirements traceability and validation
+
+| Specification inventory | Count |
+| --- | ---: |
+| Traceable requirements | 18 |
+| Synthetic acceptance scenarios | 18 |
+| Atomic proposed acceptance assertions | 51 |
+| Additional prospective risk designs | 4 |
+
+[Traceability matrix](docs/traceability.md) · [Assertion-level coverage](docs/acceptance-coverage.md) · [Synthetic scenarios](examples/synthetic-acceptance-scenarios.md) · [Risk acceptance tests](docs/risk-acceptance-tests.md). All are proposed test designs, not executed historical application tests.
+
+## Interactive architecture explorer
+
+Generate a self-contained, read-only browser experience from the reviewed specifications. Inspect components and directional connections, step through conceptual journeys, filter all requirements, inspect every acceptance assertion and risk design, and explore planned delivery and decisions. No live AI, network, original application simulation or credentials are needed.
+
+After verifying the source, run from the repository root:
+
+```bash
+python3 -B tools/build_explorer.py --output ../classroom-explorer.html
+```
+
+Open the generated HTML in a browser. [Explorer guide](docs/explorer.md) · [Structured requirements](data/requirements.json) · [Acceptance cases](data/acceptance-cases.json) · [Graph topology](data/diagram-edges.json).
+
+## Reproducibility and verification
+
+The original V18 engineering baseline and later public documentation revisions retain separate identities. The [November 15 main CI run](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/43724325199) passed 1,869 documentation assertions, 57 mutation checks and 21 release-contract tests at commit `59e32c8e7957b464aa097417fbe6e2cab1c72db7`, before this proposed presentation revision. Verify the exact release digest before executing its scripts.
+
+[Release verification](docs/release-verification.md) · [Coverage matrix](docs/release-coverage-matrix.md) · [Review protocol](docs/review-protocol.md) · [Hosted workflow](.github/workflows/validate.yml) · [Manifest](release/source-manifest.json) · [Rights and reuse](RIGHTS.md) · [Claim/evidence register](docs/evidence-register.md)
 
 ## Evidence standard
 

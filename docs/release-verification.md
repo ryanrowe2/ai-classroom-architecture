@@ -42,3 +42,9 @@ The builder requires all approved paths and hashes to match. It writes sorted, *
 - The original application code, deployment environment and historical acceptance-test evidence are unavailable. Tests in this repository concern the documentation and release contract only.
 
 See [release threat and coverage matrix](release-coverage-matrix.md) and [publication safety review](publication-safety.md).
+
+## Later public documentation baseline
+
+Main commit `59e32c8e7957b464aa097417fbe6e2cab1c72db7` (tree `b279b456f4b5f3761784afc6de94e08e50b32a7b`) passed [hosted run 43724325199](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/43724325199): 1,869 documentation assertions, 57 mutation rejections and 21 release-contract tests. This is historical evidence for that exact commit, not hosted certification of the proposed presentation revision. Its manifest SHA-256 was `61ff314f0bf88611118da34760508692cc92fd644de037f67ea093eb8277c6b6`.
+
+The presentation revision adds a deterministic offline explorer generator. The generated HTML is outside the certified source tree; its separate digest belongs in the candidate review record. Run `python3 -B tools/test_explorer.py` after independent source verification. The original V18 archive identity remains unchanged.
