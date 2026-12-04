@@ -56,6 +56,19 @@ def allowed_source_directories() -> set[str]:
 SOURCE_FILE_MAX_BYTES = 160_000
 SOURCE_TOTAL_MAX_BYTES = 3_000_000
 
+REVIEWED_PNGS = {
+    'docs/screenshots/journey-desktop.png': (147_237, '848a9cb1f38779583d63fdcf62440379314c96bf5c4bf92f9f81f4143bff98db'),
+    'docs/screenshots/delivery-desktop.png': (181_298, '63581aa4b926f9dfa8c36276e26355005cd13a5c33c11719f87d2520d102bcdc'),
+}
+PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
+
+
+def reviewed_png(relative: str, data: bytes) -> bool:
+    pin = REVIEWED_PNGS.get(relative)
+    return bool(pin and len(data) == pin[0] and data.startswith(PNG_SIGNATURE)
+                and hashlib.sha256(data).hexdigest() == pin[1])
+
+
 
 def metadata_dir_is_valid() -> bool:
     """Only exclude Git's metadata from source inventory.
@@ -238,13 +251,25 @@ def validate_release_integrity() -> bool:
         entry=ROOT/relative
         size=entry.stat().st_size
         total+=size
-        check(size<=SOURCE_FILE_MAX_BYTES,
-              f'{relative} exceeds permitted source-file byte limit', 'release_inventory')
-        good &= size<=SOURCE_FILE_MAX_BYTES
+        size_ok = size == REVIEWED_PNGS[relative][0] if relative in REVIEWED_PNGS else size <= SOURCE_FILE_MAX_BYTES
+        check(size_ok, f'{relative} exceeds permitted source-file byte limit or differs from pinned image size', 'release_inventory')
+        good &= size_ok
     check(total<=SOURCE_TOTAL_MAX_BYTES, 'approved-source bytes exceed total limit', 'release_inventory')
     good &= total<=SOURCE_TOTAL_MAX_BYTES
     if not good:
         return False  # fail closed before opening arbitrary or oversized source files
+    for relative in sorted(files & approved):
+        entry = ROOT/relative
+        pin = REVIEWED_PNGS.get(relative)
+        with entry.open('rb') as stream:
+            if pin:
+                valid = reviewed_png(relative, stream.read(pin[0]+1))
+            else:
+                valid = entry.suffix.lower() != '.png' and stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE
+        check(valid, f'unapproved or modified reviewed PNG: {relative}', 'publication_safety')
+        good &= valid
+    if not good:
+        return False
     for relative, approved_sha in MANIFEST['files'].items():
         entry = ROOT / relative
         verified = entry.is_file() and not entry.is_symlink() and hashlib.sha256(entry.read_bytes()).hexdigest() == approved_sha
@@ -695,20 +720,25 @@ def validate_publication_safety() -> None:
     cumulative=0
     for path in files:
         relative=path.relative_to(ROOT)
-        check(path.suffix in ALLOWED_EXTENSIONS,f'disallowed file extension: {relative}','publication_safety')
+        pin = REVIEWED_PNGS.get(relative.as_posix())
+        check(path.suffix in ALLOWED_EXTENSIONS or pin is not None,f'disallowed file extension: {relative}','publication_safety')
         if relative.as_posix() not in APPROVED_PATHS or path.is_symlink() or not path.is_file():
             check(False,f'unreviewed or unsafe source omitted from content scan: {relative}','publication_safety')
             continue
         size=path.stat().st_size
         cumulative+=size
-        if size>SOURCE_FILE_MAX_BYTES or cumulative>SOURCE_TOTAL_MAX_BYTES:
+        if (size != pin[0] if pin else size > SOURCE_FILE_MAX_BYTES) or cumulative>SOURCE_TOTAL_MAX_BYTES:
             check(False,f'oversized potential pasted source file (not opened): {relative}','publication_safety')
             continue
         try:
             # bounded read independent of the stat preflight, for file-change safety
-            data=path.open('rb').read(SOURCE_FILE_MAX_BYTES+1)
-            if len(data)>SOURCE_FILE_MAX_BYTES:
+            limit = pin[0] if pin else SOURCE_FILE_MAX_BYTES
+            data=path.open('rb').read(limit+1)
+            if len(data)>limit:
                 check(False,f'source grew during content scan: {relative}','publication_safety')
+                continue
+            if pin:
+                check(reviewed_png(relative.as_posix(), data), f'unapproved or modified reviewed PNG: {relative}', 'publication_safety')
                 continue
             content_pairs.append((relative,data.decode('utf-8')))
         except UnicodeError:

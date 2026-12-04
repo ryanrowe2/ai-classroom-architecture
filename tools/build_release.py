@@ -13,7 +13,7 @@ import stat
 import zipfile
 from pathlib import Path
 
-from verify_sources import inventory
+from verify_sources import inventory, hash_regular_file, REVIEWED_PNGS
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'release/source-manifest.json'
@@ -40,11 +40,13 @@ def collect() -> dict[str, str]:
             rel = p.relative_to(ROOT).as_posix()
             if rel == 'release/source-manifest.json':
                 continue  # manifest is authenticated by an EXTERNAL digest
-            if p.is_symlink() or not p.is_file() or p.suffix not in FILE_TYPES:
+            if p.is_symlink() or not p.is_file() or (p.suffix not in FILE_TYPES and rel not in REVIEWED_PNGS):
                 raise ValueError(f'unexpected file type: {rel}')
-            if p.stat().st_size > 160_000:
-                raise ValueError(f'oversized source: {rel}')
-            output[rel] = sha(p.read_bytes())
+            pin = REVIEWED_PNGS.get(rel)
+            size = p.stat().st_size
+            if (size != pin[0] if pin else size > 160_000):
+                raise ValueError(f'oversized source or wrong pinned image size: {rel}')
+            output[rel], _ = hash_regular_file(p, rel)
     return dict(sorted(output.items()))
 
 
