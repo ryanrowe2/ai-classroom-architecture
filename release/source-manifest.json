@@ -51,7 +51,7 @@
   "files": {
     ".gitattributes": "855544604a0e29054c419aac8dd38401c75f827da539f268887a81b94a1b9a91",
     ".github/workflows/validate.yml": "60ec619925bf84fd9b65fbeea81d3efac00f3a0e4ea15fc47cfee58ac3834493",
-    "ATTRIBUTION.md": "c7baec77a7b3bfad7e84973bc916a538c3bbc0769a4ef96ea7e0726e0423fc01",
+    "ATTRIBUTION.md": "58d5ade5b85f7fd63cbcd6c563ac5c20ec48ddda8cc15437573f4e3cf7385d57",
     "README.md": "d3643fd7057aa18607091c4b437774fc1e4c7518dfe188534efdfd0fec716d1f",
     "RIGHTS.md": "131b67a5416901731120fa7c1f999a80d865b0a8e9a3b4666c5631b91220925f",
     "data/acceptance-cases.json": "373d24fcf66d5fa5d6674cbdcc922fb9f5cff49cc514f10d48cbd264354ecebd",
