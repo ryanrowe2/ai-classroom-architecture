@@ -24,6 +24,19 @@ from pathlib import Path
 
 MAX_FILE_BYTES = 160_000
 MAX_SOURCE_BYTES = 3_000_000
+
+REVIEWED_PNGS = {
+    'docs/screenshots/journey-desktop.png': (147_237, '848a9cb1f38779583d63fdcf62440379314c96bf5c4bf92f9f81f4143bff98db'),
+    'docs/screenshots/delivery-desktop.png': (181_298, '63581aa4b926f9dfa8c36276e26355005cd13a5c33c11719f87d2520d102bcdc'),
+}
+PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
+
+
+def reviewed_png(relative: str, data: bytes) -> bool:
+    pin = REVIEWED_PNGS.get(relative)
+    return bool(pin and len(data) == pin[0] and data.startswith(PNG_SIGNATURE)
+                and hashlib.sha256(data).hexdigest() == pin[1])
+
 HEX_SHA256 = re.compile(r'[0-9a-f]{64}\Z')
 HEX_OID = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
 
@@ -32,16 +45,28 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def hash_regular_file(path: Path) -> tuple[str, int]:
+def hash_regular_file(path: Path, relative: str = "") -> tuple[str, int]:
+    pin = REVIEWED_PNGS.get(relative)
+    limit = pin[0] if pin else MAX_FILE_BYTES
     h = hashlib.sha256()
     total = 0
+    is_png = False
     # Never follow a symlink before size, mode and type are independently checked.
     with path.open('rb') as stream:
         while chunk := stream.read(65536):
+            if total == 0:
+                is_png = chunk.startswith(PNG_SIGNATURE)
+                if is_png and not pin:
+                    raise ValueError(f'unapproved PNG: {path}')
             total += len(chunk)
-            if total > MAX_FILE_BYTES:
+            if total > limit:
                 raise ValueError(f'oversized source file: {path}')
             h.update(chunk)
+    if pin:
+        if not is_png or (total, h.hexdigest()) != pin:
+            raise ValueError(f'unapproved or modified reviewed PNG: {relative}')
+    elif path.suffix.lower() == '.png':
+        raise ValueError(f'unapproved PNG: {relative}')
     return h.hexdigest(), total
 
 
@@ -93,8 +118,11 @@ def inventory(root: Path, allowed: set[str]) -> dict[str, Path]:
                     if unsafe_mode(path, directory=False):
                         raise ValueError(f'unsafe file permissions: {rel}')
                     size = entry.stat(follow_symlinks=False).st_size
-                    if size > MAX_FILE_BYTES:
-                        raise ValueError(f'oversized source file: {rel}')
+                    pin = REVIEWED_PNGS.get(rel)
+                    if (size != pin[0] if pin else size > MAX_FILE_BYTES):
+                        raise ValueError(f'oversized source file or wrong pinned image size: {rel}')
+                    if pin or path.suffix.lower() == '.png':
+                        hash_regular_file(path, rel)
                     total_bytes += size
                     if total_bytes > MAX_SOURCE_BYTES:
                         raise ValueError('total source size exceeds release limit')
@@ -162,7 +190,7 @@ def verify(root: Path, expected_manifest_sha: str, git_mode: bool,
     allowed = set(expected) | {'release/source-manifest.json'}
     physical = inventory(root, allowed)
     for rel, wanted in expected.items():
-        actual, _ = hash_regular_file(physical[rel])
+        actual, _ = hash_regular_file(physical[rel], rel)
         if actual != wanted:
             raise ValueError(f'source digest differs: {rel}')
     # The physical manifest was already checked against its external anchor.
@@ -200,6 +228,8 @@ def verify(root: Path, expected_manifest_sha: str, git_mode: bool,
         for name, oid in blobs.items():
             blob = run_git(root, env, 'cat-file', 'blob', oid)
             expected_hash = expected_manifest_sha.lower() if name == 'release/source-manifest.json' else expected[name]
+            if name in REVIEWED_PNGS and not reviewed_png(name, blob):
+                raise ValueError(f'Git committed PNG mismatch: {name}')
             if digest(blob) != expected_hash:
                 raise ValueError(f'Git committed blob hash mismatch: {name}')
         return len(blobs), git_tree

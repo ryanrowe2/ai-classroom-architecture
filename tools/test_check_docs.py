@@ -8,6 +8,7 @@ corrupted copy must FAIL. Standard-library only; no GitHub/network writes.
 """
 from __future__ import annotations
 import json
+import hashlib
 import re
 import os
 import shutil
@@ -86,7 +87,28 @@ def main()->int:
         if git.returncode or run(dest).returncode:
             print('FAIL: normal git-init checkout did not validate')
             return 1
+    def png_mutation(root, kind, name):
+        p = root/'docs/screenshots'/name
+        if kind == 'substitute':
+            data = p.read_bytes(); p.write_bytes(data[:-1]+bytes([data[-1]^1]))
+        elif kind == 'size':
+            p.write_bytes(p.read_bytes()+b'x')
+        elif kind == 'format':
+            p.write_bytes(b'x'*p.stat().st_size)
+        elif kind == 'extra':
+            (p.parent/'extra.png').write_bytes(p.read_bytes())
+        elif kind == 'rename':
+            p.rename(p.with_name('renamed.md'))
+        m = root/'release/source-manifest.json'
+        obj = json.loads(m.read_text())
+        obj['files'] = {f.relative_to(root).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+                        for f in root.rglob('*') if f.is_file() and f != m}
+        m.write_text(json.dumps(obj, sort_keys=True, indent=2)+'\n')
     mutations=[
+      *[(f'reviewed PNG {name} {kind} rejected after rehash',
+         lambda root, kind=kind, name=name: png_mutation(root,kind,name))
+        for name in ('journey-desktop.png','delivery-desktop.png')
+        for kind in ('substitute','size','format','extra','rename')],
       ('requirement actor changed',req_edit('actor','Professor')),
       ('requirement capability changed',req_edit('capability','Enroll without a code')),
       ('requirement component changed',req_edit('component','Unverified direct SQL interface')),

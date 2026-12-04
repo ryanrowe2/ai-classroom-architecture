@@ -10,6 +10,8 @@ At Anvillent, I directed product definition, architecture and delivery of an AI-
 
 This retrospective portfolio case study uses original requirements and planning evidence, not historical application source, deployment evidence or executed historical QA reports. [Evidence and ownership](#evidence-standard) explains the boundaries.
 
+[Explore the architecture locally](#interactive-architecture-explorer) · [Engineering contribution](#engineering-contribution) · [Requirements traceability](#requirements-traceability-and-validation)
+
 ## Architecture overview
 
 The reported stack was React, Python/Flask, GPT-4, AWS S3 and AWS EC2. The conceptual architecture separates identity/role checks, enrollment, course resources and tutoring orchestration. Database vendor, endpoints, model prompts, retrieval mechanism and deployment topology are unknown.
@@ -65,6 +67,12 @@ The original six-week plan organized dependencies and scheduled integration, QA 
 
 Generate a self-contained, read-only browser experience from the reviewed specifications. Inspect components and directional connections, step through conceptual journeys, filter all requirements, inspect every acceptance assertion and risk design, and explore planned delivery and decisions. No live AI, network, original application simulation or credentials are needed.
 
+![Architecture explorer showing the source-derived concept-practice journey and its proposed feedback step](docs/screenshots/journey-desktop.png)
+
+*Authentic Chromium capture of the retrospective, read-only portfolio explorer from the certified Item 14 source. This is not a historical Anvillent application screenshot or evidence of executed historical acceptance tests.*
+
+[Engineering delivery and architecture decisions](docs/screenshots/delivery-desktop.png) · [Explorer guide and capture provenance](docs/explorer.md)
+
 After verifying the source, run from the repository root:
 
 ```bash
@@ -75,7 +83,7 @@ Open the generated HTML in a browser. [Explorer guide](docs/explorer.md) · [Str
 
 ## Reproducibility and verification
 
-The original V18 engineering baseline and later public documentation revisions retain separate identities. The [November 15 main CI run](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/43724325199) passed 1,869 documentation assertions, 57 mutation checks and 21 release-contract tests at commit `59e32c8e7957b464aa097417fbe6e2cab1c72db7`, before this proposed presentation revision. Verify the exact release digest before executing its scripts.
+The original V18 engineering baseline and later public documentation revisions retain separate identities. The [November 15 main CI run](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/43724325199) passed 1,869 documentation assertions, 57 mutation checks and 21 release-contract tests at commit `59e32c8e7957b464aa097417fbe6e2cab1c72db7`, before the presentation revision. The explorer and revised presentation were subsequently published through [PR #5](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/pull/5); [post-merge documentation CI](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/47232266109) passed at `a1fa24c56b605c96c1b05104cfd2ecacb6855707`. These are documentation and release-contract checks, not tests of the historical employer application. Verify the exact release digest before executing its scripts.
 
 [Release verification](docs/release-verification.md) · [Coverage matrix](docs/release-coverage-matrix.md) · [Review protocol](docs/review-protocol.md) · [Hosted workflow](.github/workflows/validate.yml) · [Manifest](release/source-manifest.json) · [Rights and reuse](RIGHTS.md) · [Claim/evidence register](docs/evidence-register.md)
 

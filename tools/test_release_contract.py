@@ -38,6 +38,45 @@ class ReleaseContract(unittest.TestCase):
         count,_ = verify(self.repo, self.manifest_digest, False, None)
         self.assertGreaterEqual(count, 34)
 
+    def test_reviewed_png_pins_across_builder_and_verifier(self):
+        for name in ('journey-desktop.png','delivery-desktop.png'):
+            p = self.repo/'docs/screenshots'/name
+            original = p.read_bytes()
+            m = self.repo/'release/source-manifest.json'
+            original_manifest = m.read_bytes()
+            cases = ('substitute', 'size', 'format', 'extra', 'rename')
+            for kind in cases:
+                with self.subTest(name=name, kind=kind):
+                    for f in p.parent.iterdir():
+                        if f.name not in ('journey-desktop.png','delivery-desktop.png'):
+                            f.unlink()
+                    p.write_bytes(original)
+                    if kind == 'substitute':
+                        p.write_bytes(original[:-1]+bytes([original[-1]^1]))
+                    elif kind == 'size':
+                        p.write_bytes(original+b'x')
+                    elif kind == 'format':
+                        p.write_bytes(b'x'*len(original))
+                    elif kind == 'extra':
+                        (p.parent/'extra.png').write_bytes(original)
+                    elif kind == 'rename':
+                        p.rename(p.with_name('renamed.md'))
+                    obj = json.loads(original_manifest)
+                    obj['files'] = {f.relative_to(self.repo).as_posix(): digest(f.read_bytes())
+                                    for f in self.repo.rglob('*') if f.is_file() and f != m}
+                    m.write_text(json.dumps(obj, sort_keys=True, indent=2)+'\n')
+                    with self.assertRaisesRegex(ValueError, 'PNG|pinned image size|oversized source'):
+                        verify(self.repo, digest(m.read_bytes()), False, None)
+                    result = subprocess.run([sys.executable, '-B', str(self.repo/'tools/build_release.py'),
+                        '--refresh-manifest', '--output', str(Path(self.tmp.name)/'bad.zip')],
+                        cwd=self.repo, capture_output=True, text=True, timeout=20)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertFalse((Path(self.tmp.name)/'bad.zip').exists())
+                    p.write_bytes(original)
+                    (p.parent/'renamed.md').unlink(missing_ok=True)
+                    (p.parent/'extra.png').unlink(missing_ok=True)
+                    m.write_bytes(original_manifest)
+
     def test_extra_file_rejected(self):
         (self.repo/'unapproved.py').write_text('print("not approved")')
         with self.assertRaisesRegex(ValueError, 'unapproved file'):
