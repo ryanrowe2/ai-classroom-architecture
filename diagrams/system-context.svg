@@ -7,7 +7,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 702.2)">
 <title>G</title>
 <polygon fill="white" stroke="transparent" points="-25.2,25.2 -25.2,-702.2 678.2,-702.2 678.2,25.2 -25.2,25.2"/>
-<text text-anchor="middle" x="326.5" y="-662.6" font-family="Arial" font-size="13.00" fill="#526782">CONCEPTUAL REQUEST/RESPONSE FLOWS — NOT VERIFIED PRODUCTION TOPOLOGY</text>
+<text text-anchor="middle" x="326.5" y="-662.6" font-family="Arial" font-size="13.00" fill="#526782">SYSTEM DATA FLOWS</text>
 <g id="clust1" class="cluster">
 <title>cluster_clients</title>
 <path fill="#fafcfe" stroke="#d3e0ed" d="M20,-476C20,-476 295,-476 295,-476 301,-476 307,-482 307,-488 307,-488 307,-635 307,-635 307,-641 301,-647 295,-647 295,-647 20,-647 20,-647 14,-647 8,-641 8,-635 8,-635 8,-488 8,-488 8,-482 14,-476 20,-476"/>
@@ -21,7 +21,7 @@
 <g id="clust7" class="cluster">
 <title>cluster_external</title>
 <path fill="#f7fbf9" stroke="#b7d1c5" d="M173,-8C173,-8 617,-8 617,-8 623,-8 629,-14 629,-20 629,-20 629,-78 629,-78 629,-84 623,-90 617,-90 617,-90 173,-90 173,-90 167,-90 161,-84 161,-78 161,-78 161,-20 161,-20 161,-14 167,-8 173,-8"/>
-<text text-anchor="middle" x="395" y="-75.6" font-family="Arial" font-size="13.00" fill="#526782">Data / external service boundaries (not a verified deployment diagram)</text>
+<text text-anchor="middle" x="395" y="-75.6" font-family="Arial" font-size="13.00" fill="#526782">Data / external service boundaries</text>
 </g>
 <!-- Professor -->
 <g id="node1" class="node">

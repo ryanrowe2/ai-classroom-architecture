@@ -1,5 +1,5 @@
 digraph ClassroomProfessorFlow {
-  graph [rankdir=TB, bgcolor="white", pad="0.34", nodesep="0.44", ranksep="0.63", label="PROFESSOR • CLASSROOM SETUP AND INDEPENDENT OPERATIONS\nConceptual reconstruction • not verified application screens", labelloc="t", fontsize=19, fontname="Arial", fontcolor="#203a5d", splines=polyline];
+  graph [rankdir=TB, bgcolor="white", pad="0.34", nodesep="0.44", ranksep="0.63", label="PROFESSOR • CLASSROOM SETUP AND INDEPENDENT OPERATIONS", labelloc="t", fontsize=19, fontname="Arial", fontcolor="#203a5d", splines=polyline];
   node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12.2, margin="0.22,0.16", color="#8ea6c6", fillcolor="#edf4ff", fontcolor="#183453", penwidth=1.3];
   edge [color="#607890", arrowsize=0.67, penwidth=1.3, fontname="Arial", fontsize=10.2, fontcolor="#42566d"];
 
