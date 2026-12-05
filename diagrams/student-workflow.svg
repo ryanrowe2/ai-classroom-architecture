@@ -145,7 +145,7 @@
 <g id="node4" class="node">
 <title>search</title>
 <path fill="#f7f9fc" stroke="#c8d5e5" stroke-width="1.25" d="M350.5,-850C350.5,-850 211.5,-850 211.5,-850 205.5,-850 199.5,-844 199.5,-838 199.5,-838 199.5,-826 199.5,-826 199.5,-820 205.5,-814 211.5,-814 211.5,-814 350.5,-814 350.5,-814 356.5,-814 362.5,-820 362.5,-826 362.5,-826 362.5,-838 362.5,-838 362.5,-844 356.5,-850 350.5,-850"/>
-<text text-anchor="middle" x="281" y="-828.9" font-family="Arial" font-size="12.00" fill="#18314c">Search / enter class code</text>
+<text text-anchor="middle" x="281" y="-828.9" font-family="Arial" font-size="12.00" fill="#18314c">Enter class code</text>
 </g>
 <!-- found -->
 <g id="node5" class="node">
@@ -169,7 +169,7 @@
 <g id="node8" class="node">
 <title>prep</title>
 <path fill="#e9f7f1" stroke="#a9cdbc" stroke-width="1.25" d="M257.5,-561C257.5,-561 120.5,-561 120.5,-561 114.5,-561 108.5,-555 108.5,-549 108.5,-549 108.5,-527 108.5,-527 108.5,-521 114.5,-515 120.5,-515 120.5,-515 257.5,-515 257.5,-515 263.5,-515 269.5,-521 269.5,-527 269.5,-527 269.5,-549 269.5,-549 269.5,-555 263.5,-561 257.5,-561"/>
-<text text-anchor="middle" x="189" y="-541.4" font-family="Arial" font-size="12.00" fill="#18314c">Prepare permitted class /</text>
+<text text-anchor="middle" x="189" y="-541.4" font-family="Arial" font-size="12.00" fill="#18314c">Prepare authorized class /</text>
 <text text-anchor="middle" x="189" y="-528.4" font-family="Arial" font-size="12.00" fill="#18314c">subject context</text>
 </g>
 <!-- mode -->
@@ -182,7 +182,7 @@
 <g id="node10" class="node">
 <title>qa</title>
 <path fill="#f7f9fc" stroke="#c8d5e5" stroke-width="1.25" d="M162.5,-340C162.5,-340 17.5,-340 17.5,-340 11.5,-340 5.5,-334 5.5,-328 5.5,-328 5.5,-316 5.5,-316 5.5,-310 11.5,-304 17.5,-304 17.5,-304 162.5,-304 162.5,-304 168.5,-304 174.5,-310 174.5,-316 174.5,-316 174.5,-328 174.5,-328 174.5,-334 168.5,-340 162.5,-340"/>
-<text text-anchor="middle" x="90" y="-318.9" font-family="Arial" font-size="12.00" fill="#18314c">Q&amp;A: ask subject question</text>
+<text text-anchor="middle" x="90" y="-318.9" font-family="Arial" font-size="12.00" fill="#18314c">Q&amp;A: ask course question</text>
 </g>
 <!-- answer -->
 <g id="node11" class="node">
@@ -208,7 +208,7 @@
 <g id="node14" class="node">
 <title>feedback</title>
 <path fill="#f5f8fe" stroke="#c8d5e5" stroke-width="1.25" d="M159.42,-155.84C159.42,-155.84 61.58,-129.16 61.58,-129.16 55.79,-127.58 55.79,-124.42 61.58,-122.84 61.58,-122.84 159.42,-96.16 159.42,-96.16 165.21,-94.58 176.79,-94.58 182.58,-96.16 182.58,-96.16 280.42,-122.84 280.42,-122.84 286.21,-124.42 286.21,-127.58 280.42,-129.16 280.42,-129.16 182.58,-155.84 182.58,-155.84 176.79,-157.42 165.21,-157.42 159.42,-155.84"/>
-<text text-anchor="middle" x="171" y="-122.9" font-family="Arial" font-size="12.00" fill="#18314c">Feedback result?</text>
+<text text-anchor="middle" x="171" y="-122.9" font-family="Arial" font-size="12.00" fill="#18314c">Answer feedback?</text>
 </g>
 <!-- improve -->
 <g id="node15" class="node">
