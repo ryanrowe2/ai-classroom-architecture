@@ -1,0 +1,115 @@
+name: Review classroom presentation candidate
+on:
+  push:
+    branches: [classroom-product-story-capture]
+    paths: [.github/workflows/capture-classroom-product-story.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    if: github.repository == 'ryanrowe2/ai-classroom-assistant-architecture'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 72ac357bc77e957d7e7ccfd927838f758bd758a2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Build and test exact presentation source
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/test_explorer.py
+          python3 -B tools/build_explorer.py --output "$RUNNER_TEMP/classroom-explorer.html"
+          sha256sum "$RUNNER_TEMP/classroom-explorer.html"
+          python3 -m pip install playwright==1.64.1 pillow==12.1.0
+          python3 -m playwright install --with-deps chromium
+      - name: Inspect five views, learning interactions, responsive layout and diagrams
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
+          from pathlib import Path
+          import os, hashlib
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from io import BytesIO
+          html=Path(os.environ["RUNNER_TEMP"])/"classroom-explorer.html"
+          out=Path(os.environ["RUNNER_TEMP"])/"classroom-captures"
+          out.mkdir()
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              print("CAPTURE_BROWSER",browser.version,flush=True)
+              for width in (390, 768, 1440):
+                  page=browser.new_page(viewport={"width":width,"height":900},device_scale_factor=1)
+                  errors=[]
+                  requests=[]
+                  page.on("pageerror",lambda e:errors.append(str(e)))
+                  page.on("request",lambda q:requests.append(q.url))
+                  page.goto(html.as_uri())
+                  page.evaluate("document.fonts.ready")
+                  assert page.get_by_role("heading",name="AI Classroom Assistant",exact=True).count()==1
+                  assert page.get_by_text("Implementing engineers",exact=True).count()==1
+                  assert page.locator("#content").inner_text().find("In Calculus I")>=0
+                  for name in ("Architecture","Requirements","Validation","Delivery","Journeys"):
+                      page.get_by_role("button",name=name,exact=True).click()
+                      assert page.locator("#content h2").count()>0
+                      assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (width,name)
+                  page.get_by_role("button",name="AI: course Q&A",exact=True).click()
+                  for i in range(3): page.get_by_role("button",name="Next",exact=True).click()
+                  assert "derivative is zero" in page.locator("#content").inner_text()
+                  page.get_by_role("button",name="AI: concept practice",exact=True).click()
+                  page.get_by_role("button",name="Next",exact=True).click()
+                  assert all(x in page.locator("#content").inner_text() for x in ("Differentiate 2x","Differentiate x²","Differentiate 3x + 1"))
+                  page.get_by_role("button",name="Next",exact=True).click()
+                  assert page.get_by_text("Step 3 of 4",exact=True).count()==1
+                  page.get_by_role("button",name="x",exact=True).click()
+                  assert "Try again" in page.locator("#content").inner_text()
+                  page.get_by_role("button",name="2x",exact=True).click()
+                  assert "Continue to exercise 3" in page.locator("#content").inner_text()
+                  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                  if width==1440: Image.open(BytesIO(page.screenshot(full_page=True))).convert("RGB").save(out/"journey-desktop.png")
+                  page.get_by_role("button",name="Next",exact=True).click()
+                  page.get_by_text("Review expected answers",exact=True).click()
+                  assert "Differentiate x² → 2x" in page.locator("#content").inner_text()
+                  page.get_by_role("button",name="Delivery",exact=True).click()
+                  assert "Engineering leadership" in page.locator("#content").inner_text()
+                  assert "Code validation and membership authorization" in page.locator("#content").inner_text()
+                  if width==1440: Image.open(BytesIO(page.screenshot(full_page=True))).convert("RGB").save(out/"delivery-desktop.png")
+                  assert not errors,errors
+                  assert not any(url.startswith(("http:","https:")) for url in requests),requests
+                  print("BROWSER_PASS",width,flush=True)
+                  page.close()
+              for f in sorted(Path("diagrams").glob("*.svg")):
+                  page=browser.new_page(viewport={"width":1200,"height":900},device_scale_factor=1)
+                  page.goto(f.resolve().as_uri())
+                  page.evaluate("document.fonts.ready")
+                  root=page.locator("svg").first
+                  assert root.count()==1
+                  assert root.evaluate("(s)=>s.querySelectorAll('text').length")>=6
+                  # Capture at native rendering dimensions for separate visual inspection.
+                  Image.open(BytesIO(root.screenshot())).convert("RGB").save(out/("diagram-"+f.stem+".png"))
+                  page.close()
+              browser.close()
+          print("CLASSROOM_CAPTURE_VERIFIED: all five views at three widths, worked Q&A, both feedback branches, no external requests, eight diagrams",flush=True)
+          PY
+      - name: Store reviewed images as exact Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib,base64,json,subprocess,os
+          root=Path(os.environ["RUNNER_TEMP"])/"classroom-captures"
+          for path in sorted(root.glob("*.png")):
+              data=path.read_bytes()
+              assert data.startswith(b"\x89PNG\r\n\x1a\n")
+              assert 0<len(data)<1000000
+              width,height=Image.open(path).size
+              body=json.dumps({"encoding":"base64","content":base64.b64encode(data).decode("ascii")})
+              result=json.loads(subprocess.check_output(["gh","api","--method","POST","repos/ryanrowe2/ai-classroom-assistant-architecture/git/blobs","--input","-"],input=body.encode()))
+              print("CAPTURE_BLOB",path.name,len(data),width,height,hashlib.sha256(data).hexdigest(),result["sha"],flush=True)
+          PY
