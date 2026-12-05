@@ -90,9 +90,9 @@
     "examples/synthetic-acceptance-scenarios.md": "42f11f44ac9c7716bf8959b7767797ab8c47845d37463fd5e77865b92a836811",
     "tools/build_explorer.py": "e601f9e1dee294ae6219922a75418137e331440ed1dc0aa9fb2ac4bd27a225ae",
     "tools/build_release.py": "fcba3cd4972ee1ceb2909fa66375a3e7cdb47d5e3658c251ce9c92d6b10a7bfe",
-    "tools/check_docs.py": "dd0ccee39beadf97b4e8b0bc217c34a885011ca971d51b28334669c22e241668",
+    "tools/check_docs.py": "1d9db5e617de9121686286d998fe58935b98eda4ef1ba1f2f3fc82b038f34560",
     "tools/render_specs.py": "d8bed842416dfc508dfc6aabfc1323db789ca25ce18ee23a76b1ecdf146216f0",
-    "tools/test_check_docs.py": "44b09ef5457eff2bcbf43d55ac8ce3ac2efec4b810a03bc77f77c016bc0859b6",
+    "tools/test_check_docs.py": "306bdd83a34c8a0ee6fd87e7e84e6f38588ffec87487e90282be05a28fd0dcce",
     "tools/test_explorer.py": "460d73d8bd96badfc37cf4f552de85239a8a73c0d408ae21f7d8f4f355e85a55",
     "tools/test_release_contract.py": "5b55bfca96e9c0bf60abeb680c07c378bd1ee920a4df66239a69e81b497f3081",
     "tools/verify_sources.py": "644ad60cd8a0852bb0bb4e143a6892bb398e1c7fbc26492e99715191682ec254"

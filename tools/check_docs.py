@@ -596,14 +596,21 @@ def validate_svg() -> None:
     for phrase in ('Independent optional class operations','Choose skip upload','if student enrollment needed'):
         check(phrase in professor, f'professor diagram missing optionality statement: {phrase}','diagram_labels')
     context=safe_read(ROOT/'diagrams/system-context.svg')
-    for phrase in ('request class data','permitted data / no context','tutoring request','output / error','response / error'):
+    for phrase in ('request course context','permitted data / no context','tutoring request','output / error','response / error'):
         check(phrase in context,f'system-context diagram missing leg: {phrase}','diagram_labels')
-    for name,phrase in [('ai-interaction.svg','3 practice tasks'),('student-workflow.svg','3 practice problems'),('student-overview.svg','Explain, 3 tasks'),('professor-overview.svg','Join code')]:
+    for name,phrase in [('ai-interaction.svg','3 practice problems'),('student-workflow.svg','3 practice problems'),('student-overview.svg','Explain, 3 problems')]:
         check(phrase in safe_read(ROOT/'diagrams'/name),f'{name} missing source-prescribed three-problem learning detail','diagram_labels')
+    professor_overview=safe_read(ROOT/'diagrams/professor-overview.svg')
+    for phrase in ('Manage course materials (optional)','Issue class code (optional)','Content and code actions can occur in either order'):
+        check(phrase in professor_overview,f'professor overview missing independent optional operation: {phrase}','diagram_labels')
     compact=safe_read(ROOT/'diagrams/system-overview.svg')
     check('Classroom platform' in compact and 'Course materials' in compact and 'AI learning service' in compact, 'compact system overview missing architecture roles', 'diagram_labels')
     roadmap=safe_read(ROOT/'diagrams/delivery-roadmap.svg')
-    check('Integration + QA execution' in roadmap,'roadmap Week 6 QA execution absent','diagram_labels')
+    check('Original six-week plan' in roadmap and 'Planned integration + QA' in roadmap,
+          'roadmap Week 6 planned integration and QA absent','diagram_labels')
+    delivery=safe_read(ROOT/'docs/delivery.md')
+    check('**planned execution** of cross-module integration tests, QA/bug fixing' in delivery,
+          'Week 6 planned execution of integration and QA missing from delivery explanation','diagram_labels')
     dot=ROOT/'diagrams/source/professor-workflow.dot'
     check(dot.is_file() and 'operations -> code [label="optional"]' in safe_read(dot),'professor editable source missing independent option','svg')
     review=safe_read(ROOT/'docs/diagram-review.md')
