@@ -1,8 +1,12 @@
-# System architecture — reconstructed logical view
+# System architecture
 
 > **Evidence label:** This is a **conceptual architecture reconstructed from product requirements**, not a reverse-engineered inventory of the deployed code. Technology names below are based on the project lead's account; internal architecture choices and interfaces are proposed explanatory constructs. See [provenance](provenance.md).
 
 ![System context](../diagrams/system-context.svg)
+
+## A classroom from end to end
+
+In the Calculus I example, the professor signs in, creates the class and associates derivative notes with it. A student joins using the enrollment code. When the student asks a question, the application connects the student's class membership, selected tutoring mode and permitted subject data before requesting a response. This shared classroom context is what ties the professor's preparation to the student's learning.
 
 ## Architectural drivers
 
@@ -51,6 +55,8 @@ The names in this table describe **logical operations only**. There is no claim 
 
 ## Trust boundaries and information flows
 
+A trust boundary is a point where the application must establish whether a request or piece of information is permitted. For example, a student who belongs to Calculus I should not receive notes from a different professor's class simply by changing a resource identifier.
+
 **Professor course creation / resource upload:** Authorized professor → class/resource coordination → class metadata and course material storage → class-linked resource inventory. A rejected upload must not be presented as available to students.
 
 **Student enrollment:** Authenticated student → class-code validation → recorded class membership → course dashboard/resource access. Validation of a code and authorization for a resource are separate checks.
@@ -61,7 +67,7 @@ The names in this table describe **logical operations only**. There is no claim 
 
 The [AI interaction diagram](../diagrams/ai-interaction.svg) marks this sequence as a reconstruction.
 
-## Security and privacy design review (proposed, not historical findings)
+## Security and privacy design review
 
 1. **Least privilege:** professor-only write actions, student tutor context authorized by enrollment; direct file-reading by students is optional proposed design and requires its own access tests if implemented. Server-side checks apply to every resource. Role UI hiding is insufficient.
 2. **Class codes:** use unpredictable values, bound to a class, with proposed revocation/renewal rules for a future lifecycle policy; rate-limit validation, avoid leaking membership or classroom data before authorization.
