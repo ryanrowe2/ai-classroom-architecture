@@ -20,3 +20,7 @@
 4. Only after source verification, confidentiality review and authorized editorial sign-off should a reviewer update the single reviewed source manifest and independent release digest. Fingerprints detect change; they cannot establish truth or publication rights.
 
 **External release status: OWNER-ASSUMED AUTHORIZATION.** This register does not override `docs/publication-safety.md`.
+
+## Calculus I presentation review
+
+The authorized portfolio revision retains EV01–EV07. The worked classroom example and feedback are illustrative analysis under EV06. Historical scope, six-week plan, project-lead responsibilities, team-delivered MVP and reported stack remain governed by EV01–EV05; no new deployment, usage, performance or test-execution claim has been introduced. The editorial and browser review compared the revised public presentation with the existing canonical specifications and claim register. The original private employer records were not redistributed or independently re-examined in this revision.

@@ -1,16 +1,18 @@
-# AI learning experience and interaction boundaries
+# AI learning design
 
 **Source-backed product behavior:** The V1 PRD (§2.2, pp. 2–3), student flowchart (p. 5) and engineering timeline (Weeks 5–6) specify a subject-aware Q&A bot and a concept learning bot. They do **not** establish the real prompt instructions, embedding strategy, retrieval implementation, model temperature, vendor logging settings or answer-scoring algorithm.
 
 ![Reconstructed AI interaction flow](../diagrams/ai-interaction.svg)
 
-## Shared prerequisites
+## Start with a classroom
 
 An authenticated student must identify and join a class; tutoring sessions must be associated with the selected class. That class **may have zero uploaded academic files**. The original flowchart mentions preparing subject context before branching into the bots. **How that context was transformed or passed to GPT-4 is unknown.** Q&A retrieval is one mode-specific operation, not a prerequisite for all concept practice.
 
 A conceptual interaction envelope would contain (a) an authorized classroom selection, (b) tutoring mode, (c) student utterance or answer, and (d) permitted subject context. These are **semantic requirements, not historical request fields**.
 
 ## Mode A: course Q&A
+
+In Calculus I, the professor adds notes on differentiation. A student asks, “Why is the derivative of a constant zero?” The relevant course note says a constant function has the same value at every point. An illustrative tutor response explains that a derivative measures rate of change, and the function never changes. This example shows the intended relationship between the question, the course material and the answer.
 
 **Goal:** Respond to course or subject questions using relevant teaching material.
 
@@ -21,6 +23,16 @@ Conceptual path: student submits question → classroom authorization → eligib
 **Proposed acceptance design:** Use two deliberately contradictory, instructor-defined synthetic checkpoints (Calculus A: `Willow-7 = violet compass`; Physics B: `Willow-7 = copper lantern`) plus an isolated no-context control. Check both the output marker and authorized model-visible material when instrumentation is available; otherwise mark retrieval-grounding **INCONCLUSIVE**, not PASS. An inability-to-retrieve message **fails the healthy case** and belongs only to missing/unreadable-context cases. A 2/2 accuracy and 2/2 source-support reviewer score is required, but context selection and correct output cannot prove perfect causal dependence. Full test oracles appear in [synthetic scenarios](../examples/synthetic-acceptance-scenarios.md). No historical metrics are established.
 
 ## Mode B: concept learning and practice
+
+A student chooses the power rule. The explanation introduces the rule, then the three exercises give the student a chance to apply it independently.
+
+| Exercise | Expected answer | Feedback focus |
+| --- | --- | --- |
+| Differentiate 2x | 2 | The coefficient remains when differentiating a linear term. |
+| Differentiate x² | 2x | Multiply by the exponent and reduce it by one. |
+| Differentiate 3x+1 | 3 | Differentiate the linear term; the constant contributes zero. |
+
+For the second exercise, a response of x omits the multiplier 2. Feedback can explain the missing step, offer a retry and then advance once the student answers correctly. This is an illustrative interaction, not an example of an actual historical model response.
 
 **Goal:** Help students strengthen understanding through explanations and applied practice.
 
@@ -52,6 +64,6 @@ Conceptual path: choose concept/topic → get explanation → receive **three di
 - **Evaluation:** rule-based checks, model-based checks, reference answers and their reliability are unknown.
 - **Retention:** storage of chat history, user consent and retention periods are unknown.
 
-The design deliberately refrains from inventing a RAG architecture, vector database, prompt examples or evaluation benchmark. The product's **behavioral contracts** are the legitimate architectural subject of this portfolio.
+The product requirements establish the learning interactions. The original retrieval, prompting and evaluation implementations are not documented.
 
 **Optional concept-source context:** The dashed document-to-concept path in the AI interaction diagram is conditional, not a prerequisite. A concept lesson can use a topic with no uploaded material in the prospective fixture; when material is used, it must be authorized for the class. This does not assert how the historical implementation handled missing files.

@@ -38,7 +38,7 @@
 <title>mode&#45;&gt;explain</title>
 <path fill="none" stroke="#62758f" stroke-width="1.35" d="M152.62,-509.17C181.64,-491.07 226.89,-462.85 259.99,-442.21"/>
 <polygon fill="#62758f" stroke="#62758f" stroke-width="1.35" points="261.66,-444.14 266.44,-438.19 259,-439.86 261.66,-444.14"/>
-<text text-anchor="middle" x="246.52" y="-464" font-family="Arial" font-size="10.00" fill="#46576d">concept</text>
+<text text-anchor="middle" x="178" y="-467" font-family="Arial" font-size="10.00" fill="#46576d">concept</text>
 </g>
 <!-- qa&#45;&gt;response -->
 <g id="edge7" class="edge">
@@ -118,28 +118,28 @@
 <g id="node4" class="node">
 <title>qa</title>
 <path fill="#f7f9fc" stroke="#c8d5e5" stroke-width="1.25" d="M183.02,-433C183.02,-433 67.02,-433 67.02,-433 61.02,-433 55.02,-427 55.02,-421 55.02,-421 55.02,-409 55.02,-409 55.02,-403 61.02,-397 67.02,-397 67.02,-397 183.02,-397 183.02,-397 189.02,-397 195.02,-403 195.02,-409 195.02,-409 195.02,-421 195.02,-421 195.02,-427 189.02,-433 183.02,-433"/>
-<text text-anchor="middle" x="125.02" y="-411.9" font-family="Arial" font-size="12.00" fill="#18314c">Subject Q&amp;A request</text>
+<text text-anchor="middle" x="125.02" y="-411.9" font-family="Arial" font-size="12.00" fill="#18314c">Course question</text>
 </g>
 <!-- context -->
 <g id="node5" class="node">
 <title>context</title>
 <path fill="#fff9e8" stroke="#e0ca89" stroke-width="1.25" d="M368.02,-551C368.02,-551 238.02,-551 238.02,-551 232.02,-551 226.02,-545 226.02,-539 226.02,-539 226.02,-517 226.02,-517 226.02,-511 232.02,-505 238.02,-505 238.02,-505 368.02,-505 368.02,-505 374.02,-505 380.02,-511 380.02,-517 380.02,-517 380.02,-539 380.02,-539 380.02,-545 374.02,-551 368.02,-551"/>
-<text text-anchor="middle" x="303.02" y="-531.4" font-family="Arial" font-size="12.00" fill="#18314c">Authorized subject data</text>
+<text text-anchor="middle" x="303.02" y="-531.4" font-family="Arial" font-size="12.00" fill="#18314c">Permitted course data</text>
 <text text-anchor="middle" x="303.02" y="-518.4" font-family="Arial" font-size="12.00" fill="#18314c">optional for concept</text>
 </g>
 <!-- response -->
 <g id="node6" class="node">
 <title>response</title>
 <path fill="#e9f7f1" stroke="#a9cdbc" stroke-width="1.25" d="M185.52,-345C185.52,-345 64.52,-345 64.52,-345 58.52,-345 52.52,-339 52.52,-333 52.52,-333 52.52,-311 52.52,-311 52.52,-305 58.52,-299 64.52,-299 64.52,-299 185.52,-299 185.52,-299 191.52,-299 197.52,-305 197.52,-311 197.52,-311 197.52,-333 197.52,-333 197.52,-339 191.52,-345 185.52,-345"/>
-<text text-anchor="middle" x="125.02" y="-325.4" font-family="Arial" font-size="12.00" fill="#18314c">Contextual answer /</text>
+<text text-anchor="middle" x="125.02" y="-325.4" font-family="Arial" font-size="12.00" fill="#18314c">Course-specific answer /</text>
 <text text-anchor="middle" x="125.02" y="-312.4" font-family="Arial" font-size="12.00" fill="#18314c">uncertainty disclosure</text>
 </g>
 <!-- explain -->
 <g id="node7" class="node">
 <title>explain</title>
 <path fill="#f7f9fc" stroke="#c8d5e5" stroke-width="1.25" d="M359.52,-438C359.52,-438 244.52,-438 244.52,-438 238.52,-438 232.52,-432 232.52,-426 232.52,-426 232.52,-404 232.52,-404 232.52,-398 238.52,-392 244.52,-392 244.52,-392 359.52,-392 359.52,-392 365.52,-392 371.52,-398 371.52,-404 371.52,-404 371.52,-426 371.52,-426 371.52,-432 365.52,-438 359.52,-438"/>
-<text text-anchor="middle" x="302.02" y="-418.4" font-family="Arial" font-size="12.00" fill="#18314c">Concept explanation</text>
-<text text-anchor="middle" x="302.02" y="-405.4" font-family="Arial" font-size="12.00" fill="#18314c">+ 3 practice tasks</text>
+<text text-anchor="middle" x="302.02" y="-418.4" font-family="Arial" font-size="12.00" fill="#18314c">Explain concept</text>
+<text text-anchor="middle" x="302.02" y="-405.4" font-family="Arial" font-size="12.00" fill="#18314c">+ 3 practice problems</text>
 </g>
 <!-- attempt -->
 <g id="node8" class="node">

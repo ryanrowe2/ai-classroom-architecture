@@ -35,6 +35,16 @@ class ExplorerTests(unittest.TestCase):
     def test_deterministic(self):
         self.assertEqual(render(), render())
 
+    def test_classroom_walkthrough(self):
+        body = render()
+        for phrase in ('Calculus I', 'Why is the derivative of a constant zero?',
+                       'Differentiate x²', 'Differentiate 2x', 'Differentiate 3x + 1',
+                       'Illustrative classroom interaction', 'Engineering leadership',
+                       'Related requirements', 'Expected outcome', 'Original engineering plan'):
+            self.assertIn(phrase, body)
+        self.assertIn('Review the exponent', body)
+        self.assertIn('Continue to exercise 3', body)
+
     def test_network_policy(self):
         body = render()
         self.assertIn("connect-src 'none'", body)

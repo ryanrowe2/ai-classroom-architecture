@@ -12,10 +12,10 @@ digraph ClassroomProfessorFlow {
   add [label="Populate class with\ninitial resources\n(optional)"];
   empty [label="Choose skip upload (R10)\nClass contains zero files",fillcolor="#e8f7ed",color="#91bda2"];
   existing [label="Select authorized\nexisting class"];
-  admin [label="Class dashboard\nOne owned class exists", fillcolor="#d9e9ff"];
-  operations [label="Independent optional class operations\nPerform any needed action, in any order", fillcolor="#eff2f8"];
+  admin [label="Professor dashboard\nOne owned class exists", fillcolor="#d9e9ff"];
+  operations [label="Independent optional class operations\nChoose any action, in any order", fillcolor="#eff2f8"];
   outlines [label="Save outline / topics\n(R07, R09)"];
-  resources [label="Manage course materials\nand exam/quiz data\n(R06, R08)"];
+  resources [label="Manage teaching materials\nand exam/quiz data\n(R06, R08)"];
   downloads [label="Download existing\ntests/homework/essays\n(R11)"];
   code [label="Issue unique join code\nif student enrollment needed\n(R03)",fillcolor="#e8f7ed",color="#91bda2"];
   join [label="Students can later use\ncode to enroll (R04–R05)",fillcolor="#f2f5f8"];

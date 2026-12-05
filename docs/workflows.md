@@ -4,6 +4,8 @@
 
 ## Professor: course setup and administration
 
+Consider a professor preparing Calculus I. The professor creates the class, adds an outline, lecture notes on derivatives and practice topics, then issues a code for students. Materials and codes can be managed independently; the class can also be created before any files are ready.
+
 ![Compact conceptual professor workflow for narrow screens](../diagrams/professor-overview.svg)
 
 [Open the detailed professor process diagram](../diagrams/professor-workflow.svg) for every optional resource operation, branch, and authorization edge. The compact view deliberately summarizes them for legibility; it is not an additional historical workflow.
@@ -18,6 +20,8 @@
 **Error and authorization analysis — proposed:** Reject professor actions on another professor's classes, invalid documents, duplicate enrollment invitations and failed uploads; preserve a clear empty-class state.
 
 ## Student: enrollment and tutoring
+
+A student enters the Calculus I code, joins the class and chooses between asking a course question and practicing a concept. The question path might explain why a constant has zero derivative. The practice path might teach the power rule, give three problems and provide feedback on an attempted answer. These examples illustrate the documented workflows.
 
 ![Compact conceptual student workflow for narrow screens](../diagrams/student-overview.svg)
 

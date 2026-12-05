@@ -16,12 +16,13 @@
 <g id="clust4" class="cluster">
 <title>cluster_app</title>
 <path fill="#f5f9fe" stroke="#bcd1e3" d="M21,-131C21,-131 471,-131 471,-131 477,-131 483,-137 483,-143 483,-143 483,-423 483,-423 483,-429 477,-435 471,-435 471,-435 21,-435 21,-435 15,-435 9,-429 9,-423 9,-423 9,-143 9,-143 9,-137 15,-131 21,-131"/>
-<text text-anchor="middle" x="246" y="-420.6" font-family="Arial" font-size="13.00" fill="#526782">Conceptual application boundaries — Python/Flask reported</text>
+<text text-anchor="middle" x="395" y="-416" font-family="Arial" font-size="12.00" fill="#526782">Conceptual application</text>
+<text text-anchor="middle" x="395" y="-401" font-family="Arial" font-size="11.00" fill="#526782">Python / Flask (reported)</text>
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_external</title>
 <path fill="#f7fbf9" stroke="#b7d1c5" d="M173,-8C173,-8 617,-8 617,-8 623,-8 629,-14 629,-20 629,-20 629,-78 629,-78 629,-84 623,-90 617,-90 617,-90 173,-90 173,-90 167,-90 161,-84 161,-78 161,-78 161,-20 161,-20 161,-14 167,-8 173,-8"/>
-<text text-anchor="middle" x="395" y="-75.6" font-family="Arial" font-size="13.00" fill="#526782">Data / external service boundaries</text>
+<text text-anchor="middle" x="395" y="7" font-family="Arial" font-size="11.00" fill="#526782">Storage and external AI service boundaries</text>
 </g>
 <!-- Professor -->
 <g id="node1" class="node">
@@ -97,7 +98,7 @@
 <g id="node8" class="node">
 <title>Tutor</title>
 <path fill="#f6f9fd" stroke="#afc4d8" stroke-width="1.2" d="M462.5,-298C462.5,-298 333.5,-298 333.5,-298 327.5,-298 321.5,-292 321.5,-286 321.5,-286 321.5,-266 321.5,-266 321.5,-260 327.5,-254 333.5,-254 333.5,-254 462.5,-254 462.5,-254 468.5,-254 474.5,-260 474.5,-266 474.5,-266 474.5,-286 474.5,-286 474.5,-292 468.5,-298 462.5,-298"/>
-<text text-anchor="middle" x="398" y="-279.4" font-family="Arial" font-size="12.00" fill="#18314c">Tutor orchestration</text>
+<text text-anchor="middle" x="398" y="-279.4" font-family="Arial" font-size="12.00" fill="#18314c">Tutor coordination</text>
 <text text-anchor="middle" x="398" y="-266.4" font-family="Arial" font-size="12.00" fill="#18314c">Q&amp;A + concept practice</text>
 </g>
 <!-- Auth&#45;&gt;Tutor -->
@@ -132,8 +133,8 @@
 <g id="node9" class="node">
 <title>Metadata</title>
 <path fill="#eff8f3" stroke="#a6c7b6" stroke-width="1.2" d="M456,-60C456,-60 346,-60 346,-60 340,-60 334,-54 334,-48 334,-48 334,-28 334,-28 334,-22 340,-16 346,-16 346,-16 456,-16 456,-16 462,-16 468,-22 468,-28 468,-28 468,-48 468,-48 468,-54 462,-60 456,-60"/>
-<text text-anchor="middle" x="401" y="-41.4" font-family="Arial" font-size="12.00" fill="#18314c">Class/member state</text>
-<text text-anchor="middle" x="401" y="-28.4" font-family="Arial" font-size="12.00" fill="#18314c">store unknown</text>
+<text text-anchor="middle" x="401" y="-41.4" font-family="Arial" font-size="12.00" fill="#18314c">Class and membership</text>
+<text text-anchor="middle" x="401" y="-28.4" font-family="Arial" font-size="12.00" fill="#18314c">Database unspecified</text>
 </g>
 <!-- Class&#45;&gt;Metadata -->
 <g id="edge9" class="edge">
@@ -177,7 +178,7 @@
 <title>Tutor&#45;&gt;Resources</title>
 <path fill="none" stroke="#557594" stroke-width="1.35" d="M321.36,-257.23C257.87,-242.52 178,-224 178,-224 178,-224 178,-213 178,-213 178,-213 178.64,-202.09 179.33,-190.36"/>
 <polygon fill="#557594" stroke="#557594" stroke-width="1.35" points="181.86,-190.37 179.76,-183.04 176.82,-190.08 181.86,-190.37"/>
-<text text-anchor="middle" x="218.5" y="-216" font-family="Arial" font-size="10.00" fill="#40596f">request class data</text>
+<text text-anchor="middle" x="218.5" y="-216" font-family="Arial" font-size="10.00" fill="#40596f">request course context</text>
 </g>
 <!-- Model -->
 <g id="node11" class="node">

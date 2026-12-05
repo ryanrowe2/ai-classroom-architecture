@@ -57,8 +57,8 @@ SOURCE_FILE_MAX_BYTES = 160_000
 SOURCE_TOTAL_MAX_BYTES = 3_000_000
 
 REVIEWED_PNGS = {
-    'docs/screenshots/journey-desktop.png': (139_762, '0cc99c53cf050dc5e130c2f7bd977e824fbeded57ba1939bccb4db3c45391f22'),
-    'docs/screenshots/delivery-desktop.png': (174_619, '4c73997468996631368d961704e2ea879de42371efb7b9b47eb28cba3562fa8b'),
+    'docs/screenshots/journey-desktop.png': (189_117, '0886f953b0128fe806e6e70efad152c0172bc82cd941d3001f6f2f19bae49dab'),
+    'docs/screenshots/delivery-desktop.png': (298_532, '494bc3ea7d38dfdd8689fe05125e40617953199a323b19b5cb529e13e3281d29'),
 }
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
@@ -596,14 +596,21 @@ def validate_svg() -> None:
     for phrase in ('Independent optional class operations','Choose skip upload','if student enrollment needed'):
         check(phrase in professor, f'professor diagram missing optionality statement: {phrase}','diagram_labels')
     context=safe_read(ROOT/'diagrams/system-context.svg')
-    for phrase in ('request class data','permitted data / no context','tutoring request','output / error','response / error'):
+    for phrase in ('request course context','permitted data / no context','tutoring request','output / error','response / error'):
         check(phrase in context,f'system-context diagram missing leg: {phrase}','diagram_labels')
-    for name,phrase in [('ai-interaction.svg','3 practice tasks'),('student-workflow.svg','3 practice problems'),('student-overview.svg','Explain, 3 tasks'),('professor-overview.svg','Join code')]:
+    for name,phrase in [('ai-interaction.svg','3 practice problems'),('student-workflow.svg','3 practice problems'),('student-overview.svg','Explain, 3 problems')]:
         check(phrase in safe_read(ROOT/'diagrams'/name),f'{name} missing source-prescribed three-problem learning detail','diagram_labels')
+    professor_overview=safe_read(ROOT/'diagrams/professor-overview.svg')
+    for phrase in ('Manage course materials (optional)','Issue class code (optional)','Content and code actions can occur in either order'):
+        check(phrase in professor_overview,f'professor overview missing independent optional operation: {phrase}','diagram_labels')
     compact=safe_read(ROOT/'diagrams/system-overview.svg')
     check('Classroom platform' in compact and 'Course materials' in compact and 'AI learning service' in compact, 'compact system overview missing architecture roles', 'diagram_labels')
     roadmap=safe_read(ROOT/'diagrams/delivery-roadmap.svg')
-    check('Integration + QA execution' in roadmap,'roadmap Week 6 QA execution absent','diagram_labels')
+    check('Original six-week plan' in roadmap and 'Planned integration + QA' in roadmap,
+          'roadmap Week 6 planned integration and QA absent','diagram_labels')
+    delivery=safe_read(ROOT/'docs/delivery.md')
+    check('**planned execution** of cross-module integration tests, QA/bug fixing' in delivery,
+          'Week 6 planned execution of integration and QA missing from delivery explanation','diagram_labels')
     dot=ROOT/'diagrams/source/professor-workflow.dot'
     check(dot.is_file() and 'operations -> code [label="optional"]' in safe_read(dot),'professor editable source missing independent option','svg')
     review=safe_read(ROOT/'docs/diagram-review.md')
