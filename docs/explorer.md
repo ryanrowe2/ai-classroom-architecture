@@ -40,7 +40,7 @@ These exact archived bytes were separately approved for inclusion in the local c
 
 ### December 4, 2026 presentation update
 
-The revised explorer was generated from commit `eb19fabc6fbfe2ee4a977e05bd7a109e548ca4fb` and captured in Chromium 156.0.8078.4 using [GitHub Actions run 47458879216](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/47458879216). Generated HTML SHA-256: `1f4bfdcb5f0e3f67f8e4ef753593b163537b804287368140763488127e07bfbe`. All five tabs and the two captured interactions passed browser checks, with no JavaScript errors or horizontal overflow in the two captured views. Both PNGs were visually reviewed and their exact bytes matched the downloaded archive and run logs.
+The revised explorer was generated from commit `eb19fabc6fbfe2ee4a977e05bd7a109e548ca4fb` and captured in Chromium 156.0.8078.4 using [GitHub Actions run 47458879216](https://github.com/ryanrowe2/ai-classroom-architecture/actions/runs/47458879216). Generated HTML SHA-256: `1f4bfdcb5f0e3f67f8e4ef753593b163537b804287368140763488127e07bfbe`. All five tabs and the two captured interactions passed browser checks, with no JavaScript errors or horizontal overflow in the two captured views. Both PNGs were visually reviewed and their exact bytes matched the downloaded archive and run logs.
 
 | Reviewed capture | Dimensions | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -51,7 +51,7 @@ Capture artifact 15906726657 SHA-256: `6a91ab17b78a13d2f7c0deda75b0a2e446134becf
 
 ### Calculus I presentation revision
 
-The current explorer and screenshots were generated from exact source commit `9c501096021d0dae2603a4b81bf7dc7b1f01c729` (tree `a0b655ad8f685f34d911e569d61f77344f7b5e5f`) in Chromium 156.0.8078.4. [Browser review run 47497059875](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/47497059875) passed seven explorer tests, all five views at 390, 768 and 1440 pixels, the worked course Q&A, both practice feedback branches, no JavaScript errors, no external requests and no horizontal overflow in the checked views. All eight diagrams rendered. Both final PNGs and the revised diagram renders were visually inspected; five unchanged diagram captures matched the preceding reviewed capture blob identities. The generated HTML SHA-256 is `8c3b2434bd2b244349290a02864daa92012111739e59b191021695690ef827c3`.
+The current explorer and screenshots were generated from exact source commit `9c501096021d0dae2603a4b81bf7dc7b1f01c729` (tree `a0b655ad8f685f34d911e569d61f77344f7b5e5f`) in Chromium 156.0.8078.4. [Browser review run 47497059875](https://github.com/ryanrowe2/ai-classroom-architecture/actions/runs/47497059875) passed seven explorer tests, all five views at 390, 768 and 1440 pixels, the worked course Q&A, both practice feedback branches, no JavaScript errors, no external requests and no horizontal overflow in the checked views. All eight diagrams rendered. Both final PNGs and the revised diagram renders were visually inspected; five unchanged diagram captures matched the preceding reviewed capture blob identities. The generated HTML SHA-256 is `8c3b2434bd2b244349290a02864daa92012111739e59b191021695690ef827c3`.
 
 | Current reviewed capture | Dimensions | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
