@@ -23,6 +23,8 @@ The central management decision was to control V1 scope: implement the professor
 
 ## Dependency-led sequencing
 
+The Calculus I walkthrough exposes the dependency chain. A professor needs to own the classroom before attaching derivative notes. A student needs membership before asking a class-specific question. The tutor then needs a selected mode and course context. This is why the plan puts identity, classroom and resource work ahead of AI integration.
+
 - **Identity before membership.** A student must be known before the system can attach them to a class.
 - **Class before course data.** Professor setup provides the class boundary to which teaching content and codes belong.
 - **Class-bound session before AI.** Both tutor modes require membership and class selection. Q&A needs authorized subject data **when files exist**; concept tutoring may start without uploaded materials, with uncertainty disclosed rather than fabricated document attribution.
@@ -30,6 +32,8 @@ The central management decision was to control V1 scope: implement the professor
 - **Future scope stays outside V1.** Visible future UI placeholders should never count as delivered feature functionality.
 
 ## Technical leadership and coordination
+
+The project lead's work connected product definition to engineering execution: deciding which workflows belonged in the first release, arranging the order of dependent work, aligning the professor and student interfaces, and coordinating the four-engineer team around integration and delivery.
 
 According to my **first-hand account**, my role included product definition, principal workflow/architecture direction, prioritization, distributed coordination of **four engineers based in India**, sprint planning, integration emphasis, QA oversight and delivery preparation. The original PRD and timeline **do not independently verify who held each responsibility**. The implementation work was performed by the engineering team; I did **not** personally code the application.
 
