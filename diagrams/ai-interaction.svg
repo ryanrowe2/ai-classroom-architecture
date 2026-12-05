@@ -38,7 +38,7 @@
 <title>mode&#45;&gt;explain</title>
 <path fill="none" stroke="#62758f" stroke-width="1.35" d="M152.62,-509.17C181.64,-491.07 226.89,-462.85 259.99,-442.21"/>
 <polygon fill="#62758f" stroke="#62758f" stroke-width="1.35" points="261.66,-444.14 266.44,-438.19 259,-439.86 261.66,-444.14"/>
-<text text-anchor="middle" x="246.52" y="-464" font-family="Arial" font-size="10.00" fill="#46576d">concept</text>
+<text text-anchor="middle" x="178" y="-467" font-family="Arial" font-size="10.00" fill="#46576d">concept</text>
 </g>
 <!-- qa&#45;&gt;response -->
 <g id="edge7" class="edge">
