@@ -121,7 +121,7 @@ def main()->int:
       ('removed source-specific canary even after regeneration',lambda root:corruption_after_regen(root,case_edit('S06',lambda c:c.update(given='Different classroom instructions with no unique source-specific markers are loaded.')))),
       ('missing concept explanation positive oracle after regeneration',lambda root:corruption_after_regen(root,case_edit('S07',lambda c:[a.update(kind='negative') for a in c['assertions'] if 'explanation' in a['oracle'].lower()]))),
       ('broken Markdown local link',text_edit('README.md','docs/requirements.md','docs/does-not-exist.md')),
-      ('README heading level skipped',text_edit('README.md','## MVP at a glance','#### MVP at a glance')),
+      ('README heading level skipped',text_edit('README.md','## Product experience','#### Product experience')),
       ('generated traceability manipulated',text_edit('docs/traceability.md','Class/enrollment','No authorization necessary')),
       ('professor optional issue path removed',text_edit('diagrams/source/professor-workflow.dot','operations -> code [label="optional"]','operations -> code [label="mandatory"]')),
       ('fake API token present',lambda root:(root/'README.md').write_text((root/'README.md').read_text()+ '\n' +'sk-'+'A'*35+'\n')),

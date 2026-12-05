@@ -52,3 +52,7 @@ The presentation revision adds a deterministic offline explorer generator. The g
 ## Reviewed visual-evidence candidate
 
 The later Item 17/18 documentation candidate adds only the two digest-pinned PNG captures described in [explorer capture provenance](explorer.md#capture-provenance) and narrowly scoped packaging and verification checks. A new source manifest and external digest are required; neither the historical V18 archive nor Item 14 certification identities are replaced. General file-type, per-file and aggregate limits, regular-file checks and text scans remain in force. Publication requires separate authorization.
+
+## Calculus I presentation revision
+
+The revised README, five-view explorer, eight diagrams and explanatory documentation are a new presentation of the same reviewed specifications. The original V18 archive digest and prior CI evidence remain tied to their original artifacts. See [current capture provenance](explorer.md#calculus-i-presentation-revision) for the exact browser-reviewed source commit, generated HTML digest, dimensions and two approved PNG identities. [Browser review run 47497059875](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/47497059875) passed the seven explorer tests and responsive interaction checks. The repository's [documentation workflow](../.github/workflows/validate.yml) and source manifest provide the release checks for the current source tree.

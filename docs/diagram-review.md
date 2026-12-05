@@ -51,3 +51,9 @@ All eight conceptual SVGs are unchanged in meaning from the previously rendered 
 ## Presentation revision
 
 The compact system overview uses a high-contrast visual hierarchy while preserving the four reviewed directional edges. The other seven diagrams and the complete edge manifest remain unchanged. The detailed views are zoomable technical references, not mobile thumbnails. Fresh local render evidence is collected separately for review.
+
+## Calculus I presentation revision
+
+The eight diagram source files were revised for clearer labels and flow explanations. The detailed student diagram was narrowed to its actual content, the system context labels were repositioned, and the AI mode label was moved away from a crossing. All directed relationships in the canonical graph manifest remain unchanged. The professor DOT source was updated alongside its SVG.
+
+[Browser review run 47497059875](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/47497059875) rendered all eight diagrams from `9c501096021d0dae2603a4b81bf7dc7b1f01c729`. Both final explorer captures and all revised diagram renders were visually reviewed; unchanged diagram render blobs matched the preceding review. The compact diagrams remain the primary README visuals, while the detailed diagrams retain the complete branch and data-flow structure.

@@ -1,6 +1,6 @@
 # Offline architecture explorer
 
-This newly authored portfolio interface reads the existing canonical requirement, acceptance, risk and graph JSON directly. It is an evidence viewer, not original application code or a live AI demonstration. Historical requirements and proposed controls are identified separately. Source documents remain private.
+Follow an illustrative Calculus I classroom from professor setup to enrollment, questions and practice. The explorer connects those interactions to the logical architecture, product requirements, proposed acceptance tests and original engineering plan. It is a self-contained case-study interface, not the original application or a live AI service.
 
 ## Generate and inspect
 
@@ -15,13 +15,15 @@ Open the generated HTML in a browser. It is self-contained and deterministic, wi
 
 ## Interaction model
 
-- Architecture: select each component to inspect the exact reviewed directional connections and associated source locators. Component mapping and responsibilities are conceptual.
-- Journeys: navigate professor creation, empty-class setup, student enrollment, Q&A and concept practice. Steps describe planned interactions, not executed application behavior.
-- Requirements: search and filter the 18 canonical records; expand source, dependencies and acceptance criteria; jump directly to related scenarios.
-- Validation: inspect all 18 scenarios, 51 assertions and four risk designs. None is presented as historical execution evidence.
-- Delivery: review the six planned workstreams and seven retrospective design-decision summaries. See [full decision analysis](architecture-decisions.md) and [delivery plan](delivery.md).
+- Architecture: select a component to see its responsibility in Calculus I, its directional data flows and associated product requirements.
+- Journeys: walk through professor setup, empty-class creation, student enrollment, course Q&A and concept practice. The example includes a question about constant functions, three derivative exercises and selectable retry/progression feedback.
+- Requirements: search and filter the 18 product requirements by actor; expand dependencies, expected behavior and source references, or jump to related acceptance scenarios.
+- Validation: examine the 18 proposed acceptance scenarios, their 51 expected outcomes and four risk scenarios.
+- Delivery: review the six planned workstreams, seven engineering decisions and the project lead's contribution. See [decision analysis](architecture-decisions.md) and [delivery plan](delivery.md).
 
-Data is embedded as escaped JSON and rendered using text nodes. A restrictive content security policy denies network connections and external assets. The interface is keyboard-operable with native controls, visible focus, headings and live result counts. The complete independent browser review and all original captures remain in the separate certification archive; the original capture evidence is retained in the archive. The current captures are listed below. This portfolio viewer is not a production security audit.
+The worked interactions illustrate the requirements; they are not historical model outputs or test results.
+
+Data is embedded as escaped JSON and rendered using text nodes. A restrictive content security policy denies network connections and external assets. The interface is keyboard-operable with native controls, visible focus, headings and live result counts. The original browser review and archived captures remain in the separate certification archive. The current capture record follows.
 
 ## Capture provenance
 
@@ -42,7 +44,18 @@ The revised explorer was generated from commit `eb19fabc6fbfe2ee4a977e05bd7a109e
 
 | Reviewed capture | Dimensions | Bytes | SHA-256 |
 |---|---|---:|---|
-| [Learning journey](screenshots/journey-desktop.png) | 1440 × 1135 | 139,762 | `0cc99c53cf050dc5e130c2f7bd977e824fbeded57ba1939bccb4db3c45391f22` |
-| [Engineering delivery](screenshots/delivery-desktop.png) | 1440 × 1299 | 174,619 | `4c73997468996631368d961704e2ea879de42371efb7b9b47eb28cba3562fa8b` |
+| Learning journey (earlier revision) | 1440 × 1135 | 139,762 | `0cc99c53cf050dc5e130c2f7bd977e824fbeded57ba1939bccb4db3c45391f22` |
+| Engineering delivery (earlier revision) | 1440 × 1299 | 174,619 | `4c73997468996631368d961704e2ea879de42371efb7b9b47eb28cba3562fa8b` |
 
 Capture artifact 15906726657 SHA-256: `6a91ab17b78a13d2f7c0deda75b0a2e446134becf2f49dc955823e5e49335ed1`. The canonical requirements, acceptance cases, risk scenarios and graph edges are unchanged.
+
+### Calculus I presentation revision
+
+The current explorer and screenshots were generated from exact source commit `9c501096021d0dae2603a4b81bf7dc7b1f01c729` (tree `a0b655ad8f685f34d911e569d61f77344f7b5e5f`) in Chromium 156.0.8078.4. [Browser review run 47497059875](https://github.com/ryanrowe2/ai-classroom-assistant-architecture/actions/runs/47497059875) passed seven explorer tests, all five views at 390, 768 and 1440 pixels, the worked course Q&A, both practice feedback branches, no JavaScript errors, no external requests and no horizontal overflow in the checked views. All eight diagrams rendered. Both final PNGs and the revised diagram renders were visually inspected; five unchanged diagram captures matched the preceding reviewed capture blob identities. The generated HTML SHA-256 is `8c3b2434bd2b244349290a02864daa92012111739e59b191021695690ef827c3`.
+
+| Current reviewed capture | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| [Learning journey](screenshots/journey-desktop.png) | 1440 × 1551 | 189,117 | `0886f953b0128fe806e6e70efad152c0172bc82cd941d3001f6f2f19bae49dab` |
+| [Engineering delivery](screenshots/delivery-desktop.png) | 1440 × 1753 | 298,532 | `494bc3ea7d38dfdd8689fe05125e40617953199a323b19b5cb529e13e3281d29` |
+
+The exact Git blob identities are `46597b6ecfacc49e8605007316567dd2bf9effcb` and `06a4acac9d34ddb63f2953293fb37919bf628ae9`, respectively. The two approved paths are the only published PNG exceptions; the canonical requirements, acceptance cases, risk designs and graph edge manifest remain unchanged. The earlier capture identities above remain historical records.
