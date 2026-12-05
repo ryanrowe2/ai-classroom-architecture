@@ -4,6 +4,8 @@
 
 ## D1 — Constrain the first release to a functional learning loop
 
+**In practice:** A Calculus I professor can prepare a class, a student can join it and the tutor can support learning. The MVP does not need to build a gradebook or integrate with an institution's LMS to complete that experience.
+
 **Source-backed direction:** V1 focuses on professor setup, classroom joining, course resources, Q&A and concept practice. Media generation, LMS connections, on-platform assessment and adaptation are deferred.
 
 **Reasoning:** Deliver an end-to-end teaching-to-learning workflow before increasing the number of integrations and stateful systems. **Tradeoff:** fewer automated teaching and assessment workflows in V1, but a smaller integration and QA surface. **Risk:** the UI's future placeholders could create incorrect expectations; visibly label them as unavailable.
@@ -16,17 +18,23 @@
 
 ## D3 — Use a class code for enrollment
 
+**In practice:** The professor shares the Calculus I code with students. Once a student joins, the class membership—not the continued possession of the code—should govern access to course context.
+
 **Source-backed direction:** Professor-generated unique codes and student code search/join are explicit V1 requirements.
 
 **Reasoning:** A short join path avoids direct LMS dependence. **Tradeoff:** easy onboarding versus code guessing, unintended sharing and membership management. **Proposed control:** unpredictable revocable codes, rate limits, clear access boundaries and validation feedback that limits information leakage. Actual token format and policies are unknown.
 
 ## D4 — Treat professor resources as the source of course context
 
+**In practice:** A question about differentiation can draw from the professor's derivative notes instead of treating every student's question as unrelated to a class.
+
 **Source-backed direction:** Uploaded materials/topics/outlines and subject-data retrieval are part of the course-oriented learning design. **The source does not state that a file upload is always required before concept explanations can occur.**
 
 **Reasoning:** A course-aware assistant is more useful than a generic chatbot. **Tradeoff:** added processing, freshness, access control and error handling. **Alternatives not resolved by sources:** direct document context, retrieval over passages or structured topic summaries. **Open question:** the mechanism that fed content into the original model is unverified.
 
 ## D5 — Provide two tutoring behaviors rather than one undifferentiated chat
+
+**In practice:** A direct question about a constant's derivative can be answered in one exchange. Learning the power rule requires an explanation, exercises, a response and feedback. The application must coordinate these interactions differently.
 
 **Source-backed direction:** The V1 PRD and student flowchart distinguish Q&A from concept learning with practice/evaluation.
 
