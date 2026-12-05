@@ -26,8 +26,8 @@ MAX_FILE_BYTES = 160_000
 MAX_SOURCE_BYTES = 3_000_000
 
 REVIEWED_PNGS = {
-    'docs/screenshots/journey-desktop.png': (147_237, '848a9cb1f38779583d63fdcf62440379314c96bf5c4bf92f9f81f4143bff98db'),
-    'docs/screenshots/delivery-desktop.png': (181_298, '63581aa4b926f9dfa8c36276e26355005cd13a5c33c11719f87d2520d102bcdc'),
+    'docs/screenshots/journey-desktop.png': (139_762, '0cc99c53cf050dc5e130c2f7bd977e824fbeded57ba1939bccb4db3c45391f22'),
+    'docs/screenshots/delivery-desktop.png': (174_619, '4c73997468996631368d961704e2ea879de42371efb7b9b47eb28cba3562fa8b'),
 }
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
