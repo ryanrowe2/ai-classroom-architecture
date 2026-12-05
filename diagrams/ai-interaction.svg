@@ -172,8 +172,8 @@
 <polygon fill="#fff9e8" stroke="#e0ca89" stroke-width="1.25" points="483.02,-755.33 201.02,-755.33 201.02,-713.33 489.02,-713.33 489.02,-749.33 483.02,-755.33"/>
 <polyline fill="none" stroke="#e0ca89" stroke-width="1.25" points="483.02,-755.33 483.02,-749.33 "/>
 <polyline fill="none" stroke="#e0ca89" stroke-width="1.25" points="489.02,-749.33 483.02,-749.33 "/>
-<text text-anchor="middle" x="345.02" y="-737.33" font-family="Arial" font-size="10.00" fill="#18314c">Both modes use an AI boundary (GPT&#45;4 reported).</text>
-<text text-anchor="middle" x="345.02" y="-726.33" font-family="Arial" font-size="10.00" fill="#18314c">Actual prompts, retrieval, grading and storage are unknown.</text>
+<text text-anchor="middle" x="345.02" y="-737.33" font-family="Arial" font-size="10.00" fill="#18314c">Both tutoring modes use GPT&#45;4 (reported).</text>
+<text text-anchor="middle" x="345.02" y="-726.33" font-family="Arial" font-size="10.00" fill="#18314c"></text>
 </g>
 </g>
 </svg>
